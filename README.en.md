@@ -1,6 +1,6 @@
 # Qwen3-VL Image QA: Evidence Localization and Adaptive Cropping
 
-[简体中文](README.md) · [Experiment summary](results/README.md) · [![MIT license](docs/assets/license-mit.png)](LICENSE)
+[简体中文](README.md) · [Experiment summary](results/README.md) · [![MIT license](docs/assets/license-mit.png)](LICENSE) · [![CPU CI](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml)
 
 An applied multimodal ML project that uses Qwen3-VL and LoRA to improve visual evidence localization and evaluates adaptive cropping for visual question answering.
 
