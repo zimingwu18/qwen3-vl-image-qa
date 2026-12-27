@@ -1,0 +1,5 @@
+-r requirements-common.txt
+vllm==0.11.2
+torch==2.9.0
+torchvision==0.24.0
+transformers==4.57.3

@@ -1,0 +1,32 @@
+{
+  "hr4k-evidence": [
+    {
+      "strategy": "low",
+      "n": 200,
+      "concurrency": 1,
+      "accuracy": 0.545,
+      "e2e_ms_p95": 389.9509869515896
+    },
+    {
+      "strategy": "always",
+      "n": 200,
+      "concurrency": 1,
+      "accuracy": 0.595,
+      "e2e_ms_p95": 2830.971833318472
+    },
+    {
+      "strategy": "high",
+      "n": 200,
+      "concurrency": 1,
+      "accuracy": 0.725,
+      "e2e_ms_p95": 3420.5782264471054
+    },
+    {
+      "strategy": "adaptive",
+      "n": 200,
+      "concurrency": 1,
+      "accuracy": 0.61,
+      "e2e_ms_p95": 2069.7207264602184
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "transformers": "4.57.3",
+  "precision": "BF16",
+  "strategy": "adaptive",
+  "warmup_requests": 1,
+  "question": "What serial number is printed on the NODE C07 nameplate? Return the serial number only.",
+  "gold": "VX-4827",
+  "original_size": [
+    1440,
+    960
+  ],
+  "image_sha256": "5de56d8acb6aa4acee8030fcc692262003ca26e885b5a9c6abb17c257deda5ec",
+  "box": [
+    64,
+    600,
+    512,
+    840
+  ],
+  "crop": true,
+  "routing_reason": "small_box",
+  "crop_ms": 0.11737200000538905,
+  "answer": "VX-4827",
+  "calls": [
+    {
+      "stage": "locate",
+      "text": "```json\n{\n  \"box\": [64, 600, 512, 840],\n  \"answer\": \"VX-4827\"\n}\n```",
+      "image_size": [
+        470,
+        313
+      ],
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 43
+      },
+      "prepare_ms": 12.407682000002751,
+      "generation_ms": 3023.588996000001,
+      "start_to_first_ms": null
+    },
+    {
+      "stage": "crop_answer",
+      "text": "VX-4827",
+      "image_size": [
+        835,
+        300
+      ],
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 8
+      },
+      "prepare_ms": 5.9238239999928055,
+      "generation_ms": 3864.701924000002,
+      "start_to_first_ms": null
+    }
+  ],
+  "e2e_ms": 6907.166218,
+  "first_stage_ttft_ms": null,
+  "final_stage_ttft_ms": null
+}
