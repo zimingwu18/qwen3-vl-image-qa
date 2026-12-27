@@ -59,12 +59,13 @@ CPU 示例回放另一条 [4B 归档轨迹](examples/trace.json)。它把记录�
 
 4B 裁图扩边从每侧 15% 增至 35% 后，正确数由 **362/509 增至 368/509**，配对差为 +1.18 个百分点，95% CI 为 [−0.97, +3.37] 个百分点。在线延迟来自 vLLM 服务评测，首屏演示耗时来自本地 Transformers 单请求。
 
-[本地指标与置信区间](results/local-5070/README.md) · [并发吞吐与原始评测](results/full-eval/README.md) · [缓存对照](results/followup/README.md) · [评测限制](results/full-eval/README.md)
+[本地指标与置信区间](results/local-5070/README.md) · [在线评测与限制](results/full-eval/README.md) · [吞吐量图](results/full-eval/throughput-concurrency.png) · [缓存对照](results/followup/README.md)
 
 ## 复跑
 
 - **CPU 回放与回归**使用上面的命令。[首屏实测复跑与图表生成](docs/reproduce.md#capture-the-readme-demo)提供输入、权重版本和绘图字体配置。
-- **GPU 训练、在线推理与评测**见[复跑手册](docs/reproduce.md)。手册给出 Linux/CUDA 环境、模型与数据准备、训练、在线示例和跑分命令。完整历史对照需按对应报告重建数据和 adapter。
+- **GPU 训练、在线推理与评测**见[复跑手册](docs/reproduce.md)。手册给出 Linux/CUDA 环境、模型与数据准备、训练、在线示例和跑分命令。完整历史对照需按公开实验口径重建数据和 adapter。
+- [实验摘要](results/README.md)汇总主要实验条件、样本口径与指标结果。
 
 ## 许可与来源
 
