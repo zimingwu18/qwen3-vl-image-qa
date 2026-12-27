@@ -1,14 +1,14 @@
-# 在线推理结果
+# Online Serving Evaluation
 
-使用 Qwen3-VL-4B、证据 LoRA、vLLM BF16 和单张 RTX 4090 D。表中 P95 包含客户端处理与所有模型调用。HR-Bench 4K 使用 200 道固定轮次题目，并发为 1。
+Benchmarked with Qwen3-VL-4B, evidence LoRA, vLLM BF16 and a single RTX 4090 D. Reported P95 latency includes client-side image handling and all model calls. HR-Bench 4K uses a fixed 200-question cycle at concurrency 1.
 
-| 路径 | 准确率 | 端到端 P95 |
+| Strategy | Accuracy | End-to-end P95 |
 | --- | ---: | ---: |
-| 低分全图 | 54.5% | 0.39 s |
-| 高分全图 | 72.5% | 3.42 s |
-| 总是裁图 | 59.5% | 2.83 s |
-| 按需裁图 | 61.0% | 2.07 s |
+| Low-res full frame | 54.5% | 0.39 s |
+| High-res full frame | 72.5% | 3.42 s |
+| Always crop | 59.5% | 2.83 s |
+| Adaptive crop | 61.0% | 2.07 s |
 
-固定轮次的正确选项位置均为 A，绝对准确率可能受位置偏差影响。补充判分接受与选项正文完整匹配的输出后，按需裁图相对高分全图仍低 12.0 个百分点。
+All correct choices in this fixed cycle occupy position A, so absolute accuracy may reflect option-position bias. After adding a relaxed scorer that also accepts exact matches against the full option text, adaptive cropping remained **12.0 percentage points** below high-resolution full-frame inference.
 
-[指标](metrics.json) · [四条路径对照图](../../docs/assets/latency-zh.png) · [吞吐量对照图](throughput-concurrency.png)
+[Serving metrics](metrics.json) · [Strategy comparison figure](../../docs/assets/latency-en.png) · [Throughput over concurrency](throughput-concurrency.png)

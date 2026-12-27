@@ -1,7 +1,7 @@
-# 定位与缓存对照
+# Grounding and Prefix-Cache Comparisons
 
-4B 答案 LoRA 与证据框 LoRA 在 509 道 TextVQA 留出题上的平均 IoU 分别为 0.361 和 0.459。按图聚类的配对差为 +0.097，95% CI [+0.076, +0.119]。该实验同时改变监督目标和输出格式。
+On 509 held-out TextVQA questions, the 4B answer LoRA and evidence LoRA achieved mean IoU scores of **0.361** and **0.459**, respectively. The image-clustered paired difference is **+0.097**, 95% CI **[+0.076, +0.119]**. Note that this earlier 4B comparison varied both the supervision objective and the output format.
 
-vLLM 前缀缓存实验固定 4B 基座、高分全图和并发 4，比较冷热状态及缓存开关。预热条件下，开启缓存后 API TTFT P50 下降 6.0%，端到端 P95 下降 5.4%，吞吐提高 4.0%。这组指标来自固定同图多问负载。
+The vLLM prefix-cache comparison held the 4B base model, high-resolution full-frame strategy and concurrency 4 fixed across cold and warmed runs with prefix caching toggled. Under warmed conditions, enabling prefix caching reduced API TTFT P50 by **6.0%**, reduced end-to-end P95 by **5.4%**, and increased throughput by **4.0%** on a repeated-image multi-question workload.
 
-[定位图](localization.png) · [缓存对照图](cache.png)
+[Localization figure](localization.png) · [Cache comparison figure](cache.png)

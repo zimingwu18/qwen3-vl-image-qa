@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "docs/release-files.txt"
-PACKAGE = "qwen3-vl-image-qa-v0.1.0"
+PACKAGE = "qwen3-vl-image-qa-v0.1.1"
 PUBLIC_DIRS = {".github", "docs", "evidence_vl", "examples", "output", "reports", "results", "scripts", "tests"}
 EXTENSIONS = {".json", ".md", ".pdf", ".png", ".py", ".sh", ".txt", ".yml"}
 SECRET = re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|"

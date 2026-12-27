@@ -1,24 +1,24 @@
-# Qwen3-VL 图像问答：证据定位与按需裁图
+# Qwen3-VL Image QA: Evidence Localization and Adaptive Cropping
 
-[English](README.en.md) · [实验摘要](results/README.md) · [![许可证 MIT](docs/assets/license-mit-zh.png)](LICENSE) · [![CPU CI](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml) · [![Release](https://img.shields.io/github/v/release/zimingwu18/qwen3-vl-image-qa)](https://github.com/zimingwu18/qwen3-vl-image-qa/releases/latest)
+[![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](README.zh-CN.md) · [Experiment summary](results/README.md) · [![MIT license](docs/assets/license-mit.png)](LICENSE) · [![CPU CI](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml) · [![Release](https://img.shields.io/github/v/release/zimingwu18/qwen3-vl-image-qa)](https://github.com/zimingwu18/qwen3-vl-image-qa/releases/latest)
 
-一个基于 Qwen3-VL 的多模态应用算法项目：用 LoRA 改进视觉证据定位，并评估按需裁图对图像问答的影响。
+An applied multimodal ML project that uses Qwen3-VL and LoRA to improve visual evidence localization and evaluates adaptive cropping for visual question answering.
 
-![实际推理轨迹：Qwen3-VL-2B 从整图找到 C07 铭牌，裁图后读出 VX-4827，端到端 6.91 秒](docs/assets/demo-zh.png)
+![Recorded 2B request: the model locates the C07 nameplate, reads VX-4827 from the crop, and finishes in 6.91 seconds](docs/assets/demo-en.png)
 
-*项目自制的铭牌图，RTX 5070 实际推理。黄框、复答裁图和耗时均来自同一次运行。* [输入原图](examples/demo-input.png) · [完整运行记录](examples/demo-capture.json)
+*Real inference on an RTX 5070 using a project-drawn nameplate test image. The yellow box, crop and timings belong to the same request.* [Input image](examples/demo-input.png) · [Full capture](examples/demo-capture.json)
 
-**坐标监督提高了定位质量。** 固定 JSON 输出格式、训练样本和输入 token，只开关坐标 token 的损失。Qwen3-VL-2B 在 509 道 TextVQA 留出题上的平均 IoU 从 **0.176 提高到 0.412**，配对差 **+0.236**，95% CI **[+0.208, +0.264]**。答案精确匹配率从 64.24% 提高到 67.78%。两组训练使用同一个随机种子。
+**Coordinate supervision improved localization.** With the JSON output format, training examples and input tokens held fixed, enabling coordinate-token loss raised Qwen3-VL-2B mean IoU from **0.176 to 0.412** on 509 held-out TextVQA questions. The paired gain was **+0.236**, with a 95% CI of **[+0.208, +0.264]**. Answer exact match rose from 64.24% to 67.78%. Both runs used the same training seed.
 
-**GQA 跨来源收益未复现。** 用已有的 4B adapter 评估 237 道 GQA 题，证据框 LoRA 相对答案 LoRA 的平均 IoU 配对差为 **−0.010**，95% CI **[−0.048, +0.028]**。
+**The grounding gain did not replicate on GQA.** With the existing 4B adapters on 237 GQA questions, evidence LoRA scored **−0.010** mean IoU relative to answer LoRA, with a 95% CI of **[−0.048, +0.028]**.
 
-**按需裁图缩短尾延迟，准确率也下降。** 在 HR-Bench 4K 的 200 题固定轮次中，相比高分辨率全图，按需裁图将端到端 P95 从 **3.42 s 降至 2.07 s**，准确率从 **72.5% 降至 61.0%**。该轮次的正确选项位置均为 A，绝对准确率可能受选项位置偏差影响。
+**Adaptive cropping lowered tail latency and accuracy.** Compared with high-resolution full-frame inference on the fixed 200-question HR-Bench 4K cycle, adaptive cropping reduced end-to-end P95 from **3.42 s to 2.07 s**, with accuracy falling from **72.5% to 61.0%**. All correct choices in this cycle occupy position A, which may bias absolute accuracy.
 
-[消融与跨来源指标](results/local-5070/metrics.json) · [在线评测与计分复查](results/full-eval/README.md)
+[Ablation and transfer metrics](results/local-5070/metrics.json) · [Serving metrics](results/full-eval/metrics.json) · [Scoring limitations](results/full-eval/README.md)
 
-## 快速开始
+## Quick start
 
-解压源码包或进入源码检出目录，在仓库根目录执行。使用 Python 3.11，首次安装需要访问 PyPI。回放和测试只用 CPU 与本地回环 HTTP。
+Extract the source archive or enter a source checkout. Run the following from its root with Python 3.11 and access to PyPI for installation. Replay and tests use only a CPU and loopback HTTP.
 
 Linux / macOS
 
@@ -29,7 +29,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Windows PowerShell（`python` 指向 Python 3.11）
+Windows PowerShell (`python` must resolve to Python 3.11)
 
 ```powershell
 python -m venv .venv
@@ -43,30 +43,30 @@ Replay OK: answer=A, crop=true, route=small_box, calls=2
 Saved runs/replay.json
 ```
 
-CPU 示例回放另一条 [4B 归档轨迹](examples/trace.json)。它把记录中的模型响应作为 SSE 发给 HTTP 客户端，路由器在空白画布上重新计算裁框、图像尺寸和第二次调用。输出 JSON 分开记录 GPU 归档轨迹 `source_trace` 与本机回放 `local_replay`。
+The CPU example replays a separate [archived 4B trace](examples/trace.json). It serves the recorded model replies as SSE to the HTTP client. The router recomputes the crop, image sizes and second request on a blank canvas. The output JSON keeps the GPU trace under `source_trace` and local execution under `local_replay`.
 
-## 核心机制
+## How it works
 
-- **固定输出格式的后训练消融。** 两组 2B LoRA 使用相同训练样本、JSON 目标和输入 token，仅开关坐标 token 的损失。依据 tokenizer 偏移映射识别坐标 token。在图像级去重的留出集上报告配对结果。
-- **基于框面积路由。** 先用低分全图输出证据框与初答。合法框占比不超过 25%，或有合法框但初答无效时，裁图并复答。可对照低分全图、高分全图、总是裁图以及人工框诊断。
-- **按请求分解指标。** 保留首内容时间、最终调用首内容时间、端到端 P50/P95、吞吐量与失败率。缓存对照单独切换 vLLM 的 KV 前缀复用。
+- **Matched-format post-training ablation.** Two 2B LoRA runs share the examples, JSON targets and input tokens. Only the coordinate-token loss changes. Tokenizer offsets locate coordinate tokens. Paired metrics use an image-disjoint holdout.
+- **Area-based routing.** Predict an evidence box and a provisional answer from the low-resolution image. Re-read the crop if a valid box covers at most 25% of the image or if a valid box is available and the provisional answer is invalid. Controls include low- and high-resolution full frames, always-crop and an annotation-box diagnostic.
+- **Request-level instrumentation.** Record first content timing, final-stage first content timing, end-to-end P50/P95, throughput and failures. A separate vLLM ablation toggles KV prefix reuse.
 
-## 结果图表
+## Result figures
 
-![TextVQA 坐标消融和 GQA 跨来源定位的平均 IoU](docs/assets/localization-zh.png)
+![Mean IoU for the TextVQA coordinate-loss ablation and GQA transfer study](docs/assets/localization-en.png)
 
-![四种推理策略的端到端 P95 与准确率对照](docs/assets/latency-zh.png)
+![End-to-end P95 and accuracy for four inference strategies](docs/assets/latency-en.png)
 
-4B 裁图扩边从每侧 15% 增至 35% 后，正确数由 **362/509 增至 368/509**，配对差为 +1.18 个百分点，95% CI 为 [−0.97, +3.37] 个百分点。在线延迟来自 vLLM 服务评测，首屏演示耗时来自本地 Transformers 单请求。
+Increasing 4B crop padding from 15% to 35% per side changed correct answers from **362/509 to 368/509**, a paired difference of +1.18 percentage points with a 95% CI of [−0.97, +3.37] points. The serving benchmarks use vLLM. The demo above measures a single local Transformers request.
 
-[本地指标与置信区间](results/local-5070/README.md) · [在线评测与限制](results/full-eval/README.md) · [吞吐量图](results/full-eval/throughput-concurrency.png) · [缓存对照](results/followup/README.md)
+[Local grounding study](results/local-5070/README.md) · [Accuracy vs. P95](results/full-eval/accuracy-p95.png) · [Throughput over concurrency](results/full-eval/throughput-concurrency.png) · [Cache measurements](results/followup/README.md) · [Serving evaluation and limits](results/full-eval/README.md)
 
-## 复跑
+## Reproduce
 
-- **CPU 回放与回归**使用上面的命令。[首屏实测复跑与图表生成](docs/reproduce.md#capture-the-readme-demo)提供输入、权重版本和绘图字体配置。
-- **GPU 训练、在线推理与评测**见[复跑手册](docs/reproduce.md)。手册给出 Linux/CUDA 环境、模型与数据准备、训练、在线示例和跑分命令。完整历史对照需按公开实验口径重建数据和 adapter。
-- [实验摘要](results/README.md)汇总主要实验条件、样本口径与指标结果。
+- **CPU replay and regression checks** use the quick-start commands. The [live capture and figure instructions](docs/reproduce.md#capture-the-readme-demo) cover the source image, model revision and chart font.
+- **GPU training, live inference and evaluation** follow the [reproduction guide](docs/reproduce.md) for Linux/CUDA setup, data preparation and commands. Use the recorded configs to rebuild the historical workloads and adapters.
+- The [experiment summary](results/README.md) documents sample sizes, evaluation conditions and measured results.
 
-## 许可与来源
+## License and sources
 
-项目代码采用 [MIT](LICENSE)，首页输入图由本项目绘制。Qwen3-VL 权重与 Visual CoT 标注各自遵循上游条款。TextVQA、GQA / Visual Genome 和 HR-Bench 图像、题库及模型权重需从各自上游取得。[来源和许可证说明](docs/sources.md)
+Project code is [MIT-licensed](LICENSE). The project drew the demo image. Qwen3-VL weights and Visual CoT annotations remain under their upstream terms. Obtain TextVQA, GQA / Visual Genome and HR-Bench assets and model weights from their original providers. [Source and license notes](docs/sources.md)

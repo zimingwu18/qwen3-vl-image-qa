@@ -1,4 +1,4 @@
-# v0.1.0 · Qwen3-VL 图像问答：证据定位与按需裁图
+# v0.1.0 · Qwen3-VL Image QA: Evidence Localization and Adaptive Cropping
 
 First source release of an applied multimodal ML project for visual evidence grounding and adaptive cropping with Qwen3-VL.
 

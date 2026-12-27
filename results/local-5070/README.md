@@ -1,9 +1,9 @@
-# 视觉定位补实验
+# Visual Grounding Studies
 
-在 RTX 5070 上对同一 Qwen3-VL-2B 基座做固定 JSON 格式、输入与训练样本的坐标损失消融。509 道 TextVQA 留出题上，平均 IoU 由 0.176 升至 0.412，答案精确匹配率由 64.24% 升至 67.78%。平均 IoU 配对差为 +0.236，95% CI [+0.208, +0.264]。自助重采样按图片聚类，两组共用一个训练随机种子。
+A matched-format coordinate-loss ablation was run on an RTX 5070 with Qwen3-VL-2B, holding training examples, inputs and JSON targets fixed while toggling coordinate-token loss. On 509 held-out TextVQA questions, mean IoU rose from **0.176 to 0.412** and exact answer match rose from **64.24% to 67.78%**. The paired mean IoU difference is **+0.236**, with an image-clustered bootstrap 95% CI of **[+0.208, +0.264]**. Both runs used the same training seed.
 
-在独立的 237 道 GQA 留出题上，既有 4B 基座、答案 LoRA 和证据 LoRA 的平均 IoU 分别为 0.468、0.464 和 0.454。证据组相对答案组配对差为 −0.010，95% CI [−0.048, +0.028]。本次未复现定位收益。
+On an independent holdout of 237 GQA questions, the existing 4B base model, answer LoRA and evidence LoRA achieved mean IoU scores of **0.468**, **0.464** and **0.454**, respectively. The paired difference for evidence LoRA relative to answer LoRA is **−0.010**, 95% CI **[−0.048, +0.028]**, so the grounding gain did not replicate on this dataset.
 
-4B 实验在 509 道留出题上把每侧裁图扩边由 15% 提到验证集选出的 35%，正确数由 362 增至 368，配对差为 +1.18 个百分点，95% CI [−0.97, +3.37] 个百分点。
+In the 4B crop-padding check on the 509 held-out TextVQA questions, expanding padding from 15% to the validation-selected 35% per side increased correct answers from **362 to 368** (paired difference **+1.18 percentage points**, 95% CI **[−0.97, +3.37]** percentage points).
 
-[汇总指标](metrics.json) · [定位对照图](../../docs/assets/localization-zh.png)
+[Aggregate metrics](metrics.json) · [Localization comparison figure](../../docs/assets/localization-en.png)

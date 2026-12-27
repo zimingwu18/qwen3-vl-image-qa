@@ -1,6 +1,6 @@
 # Reproduce the experiments
 
-Use the [CPU quick start](../README.en.md#quick-start) for source-package acceptance. The GPU path uses Linux, Python 3.11 and a BF16-capable NVIDIA GPU. The 4B vLLM config targets the RTX 4090 D-class setup. Keep training and serving in separate environments. [vLLM 0.11.2 installation](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/)
+Use the [CPU quick start](../README.md#quick-start) for source-package acceptance. The GPU path uses Linux, Python 3.11 and a BF16-capable NVIDIA GPU. The 4B vLLM config targets the RTX 4090 D-class setup. Keep training and serving in separate environments. [vLLM 0.11.2 installation](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/)
 
 ## Training and adapter reload
 
