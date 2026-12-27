@@ -1,6 +1,6 @@
 # Qwen3-VL 图像问答：证据定位与按需裁图
 
-[English](README.en.md) · [实验摘要](results/README.md) · [![许可证 MIT](docs/assets/license-mit-zh.png)](LICENSE) · [![CPU CI](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml)
+[English](README.en.md) · [实验摘要](results/README.md) · [![许可证 MIT](docs/assets/license-mit-zh.png)](LICENSE) · [![CPU CI](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/qwen3-vl-image-qa/actions/workflows/ci.yml) · [![Release](https://img.shields.io/github/v/release/zimingwu18/qwen3-vl-image-qa)](https://github.com/zimingwu18/qwen3-vl-image-qa/releases/latest)
 
 一个基于 Qwen3-VL 的多模态应用算法项目：用 LoRA 改进视觉证据定位，并评估按需裁图对图像问答的影响。
 
